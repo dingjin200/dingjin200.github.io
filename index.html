@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>她的四季花园 - 双模妇幼健康助手</title>
+    <style>
+        :root {
+            --primary: #FFB6C1;
+            --secondary: #87CEFA;
+            --accent: #FF69B4;
+            --text: #555;
+            --light: #FFF9FB;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Helvetica', 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+            background-image: url('local-bg.jpg');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            padding: 1rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            text-align: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: white;
+            display: inline-flex;
+            align-items: center;
+        }
+        
+        /* 左侧活泼助手 */
+        #ai-assistant-left {
+            position: fixed;
+            top: 80px; /* 从标题下方开始 */
+            left: 20px;
+            right: 20px;
+            bottom: 20px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            z-index: 1000;
+            overflow: hidden;
+            display: none;
+            border: 3px solid #FFD166;
+        }
+        
+        #assistant-left-header {
+            background: linear-gradient(135deg, #FFD166, #FF9A8B);
+            color: white;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        /* 右侧温柔助手 */
+        #ai-assistant-right {
+            position: fixed;
+            top: 80px; /* 从标题下方开始 */
+            left: 20px;
+            right: 20px;
+            bottom: 20px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            z-index: 1000;
+            overflow: hidden;
+            display: none;
+            border: 3px solid #A5D8FF;
+        }
+        
+        #assistant-right-header {
+            background: linear-gradient(135deg, #A5D8FF, #B5B9FF);
+            color: white;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        /* 助手触发按钮 */
+        .assistant-trigger {
+            position: fixed;
+            bottom: 20px;
+            padding: 15px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            z-index: 999;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s;
+        }
+        
+        #left-trigger {
+            left: 20px;
+            background: #FFD166;
+            color: #333;
+        }
+        
+        #right-trigger {
+            right: 20px;
+            background: #A5D8FF;
+            color: #333;
+        }
+        
+        .assistant-trigger:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        
+        /* 修改后的iframe样式 - 全屏 */
+        .assistant-iframe {
+            width: 100%;
+            height: calc(100% - 50px); /* 减去头部高度 */
+            border: none;
+            background: white;
+        }
+        
+        .iframe-container {
+            height: 100%;
+            padding: 0;
+        }
+        
+        @media (max-width: 768px) {
+            #ai-assistant-left,
+            #ai-assistant-right {
+                top: 70px;
+                left: 10px;
+                right: 10px;
+                bottom: 10px;
+            }
+            
+            .assistant-trigger {
+                padding: 12px 15px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <span>🌸 她的四季花园双模健康助手</span>
+        </div>
+    </header>
+
+    <!-- 左侧助手触发按钮 -->
+    <div id="left-trigger" class="assistant-trigger" onclick="toggleAssistant('left')">
+        🌟 活泼小助手
+    </div>
+
+    <!-- 右侧助手触发按钮 -->
+    <div id="right-trigger" class="assistant-trigger" onclick="toggleAssistant('right')">
+        💖 温柔专家
+    </div>
+
+    <!-- 左侧活泼助手 -->
+    <div id="ai-assistant-left">
+        <div id="assistant-left-header">
+            <h3>🌸 活泼小助手</h3>
+            <span onclick="toggleAssistant('left')" style="cursor: pointer;">×</span>
+        </div>
+        <div class="iframe-container">
+            <iframe class="assistant-iframe" 
+                    src="https://appbuilder.baidu.com/s/iWnz3Ms3" 
+                    title="活泼小助手"
+                    allow="microphone"></iframe>
+        </div>
+    </div>
+
+    <!-- 右侧温柔助手 -->
+    <div id="ai-assistant-right">
+        <div id="assistant-right-header">
+            <h3>🌿 温柔专家</h3>
+            <span onclick="toggleAssistant('right')" style="cursor: pointer;">×</span>
+        </div>
+        <div class="iframe-container">
+            <iframe class="assistant-iframe" 
+                    src="https://appbuilder.baidu.com/s/gkZ1YyfO" 
+                    title="温柔专家"
+                    allow="microphone"></iframe>
+        </div>
+    </div>
+
+    <script>
+        // 显示/隐藏助手窗口
+        function toggleAssistant(side) {
+            const assistant = document.getElementById(`ai-assistant-${side}`);
+            const otherSide = side === 'left' ? 'right' : 'left';
+            const otherAssistant = document.getElementById(`ai-assistant-${otherSide}`);
+            
+            // 关闭另一个助手
+            otherAssistant.style.display = 'none';
+            
+            // 切换当前助手
+            assistant.style.display = assistant.style.display === 'block' ? 'none' : 'block';
+            
+            // 当显示时，重新加载iframe以确保内容最新
+            if (assistant.style.display === 'block') {
+                const iframe = assistant.querySelector('iframe');
+                iframe.src = iframe.src;
+            }
+        }
+    </script>
+</body>
+</html>
